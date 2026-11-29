@@ -1,0 +1,6 @@
+# crontab -e  (replace /home/dcm/discord-claude-muse-connect with your clone)
+# bridge: start at boot + watchdog every 5 minutes (a running bridge holds a lock, extra starts exit at once)
+@reboot     /home/dcm/discord-claude-muse-connect/.venv/bin/python /home/dcm/discord-claude-muse-connect/bridge/minibridge.py >/dev/null 2>&1
+*/5 * * * * /home/dcm/discord-claude-muse-connect/.venv/bin/python /home/dcm/discord-claude-muse-connect/bridge/minibridge.py >/dev/null 2>&1
+# scheduled Claude job: every day at 00:00 UTC
+0 0 * * *   /bin/bash /home/dcm/discord-claude-muse-connect/scripts/linux/run-job.sh

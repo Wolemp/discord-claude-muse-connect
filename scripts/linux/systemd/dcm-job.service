@@ -1,0 +1,11 @@
+# /etc/systemd/system/dcm-job.service - one scheduled Claude Code run (started by dcm-job.timer)
+# Replace "dcm" and the clone path with yours.
+[Unit]
+Description=discord-claude-muse-connect scheduled Claude job
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=dcm
+ExecStart=/bin/bash /home/dcm/discord-claude-muse-connect/scripts/linux/run-job.sh

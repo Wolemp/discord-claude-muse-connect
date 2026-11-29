@@ -1,0 +1,10 @@
+# secrets and local state
+chat.env
+*.env
+!config/chat.env.example
+.dcm/
+*.log
+# python
+.venv/
+__pycache__/
+*.pyc

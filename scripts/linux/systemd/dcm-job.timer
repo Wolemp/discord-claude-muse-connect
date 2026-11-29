@@ -1,0 +1,13 @@
+# /etc/systemd/system/dcm-job.timer - when the scheduled job runs
+#   sudo systemctl daemon-reload && sudo systemctl enable --now dcm-job.timer
+#   systemctl list-timers dcm-job.timer
+[Unit]
+Description=Run dcm-job every 6 hours
+
+[Timer]
+OnCalendar=*-*-* 00/6:00:00
+RandomizedDelaySec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
